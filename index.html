@@ -239,6 +239,8 @@ nav:not(:has(.xuat)) details{margin-left:auto}
 /* may cam ung: than trang trong va dai de cuon that, thanh dia chi tu rut (xem web.js) */
 @media screen{html.cuon{height:auto;overflow:hidden auto;overscroll-behavior:none;scrollbar-width:none}html.cuon::-webkit-scrollbar{display:none}.cuon .web{height:500vh;height:500lvh;overflow:visible}.cuon .o1.dai{overscroll-behavior:contain}.day .man,.day .man .o1:not(.dai),.day nav,.day .lat,.day .chao{touch-action:pinch-zoom}}
 .thuoc{position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none}@media print{.thuoc{display:none}}
+/* bia man hinh doc: nam nam ben phai, chan so ngang chan chu "Ho so" */
+@media (max-aspect-ratio:1/1){.bia .w{padding-top:calc(var(--bia)*1.15)}.web main .bia h1.bia{line-height:1.28}.web .bia .w .nam{position:absolute;margin:0;left:calc(var(--le) + var(--bia)*2.35);top:calc(var(--bia)*.68)}}
 /* ============ HE THONG CHU BAN WEB: noi duy nhat quy dinh co, net, gian dong ============
    Tieu de, so lon   : TD (League Gothic thu manh net, tieu_de_font.py), chu hoa, mot do dam
    Nhan, cau mo dau  : Roboto Condensed (RC), net 500 va 300
