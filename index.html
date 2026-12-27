@@ -250,7 +250,7 @@ nav:not(:has(.xuat)) details{margin-left:auto}
 /* khung anh kieu ADCO cho moi trang co anh (trang_web.py: KH, CONG) */
 .khung{position:absolute;width:0;height:0}.boc{position:relative;flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);margin:calc(-1*clamp(18px,3.4vh,36px)) 0 0 calc(-1*var(--le))}.boc.phai{margin-left:0;margin-right:calc(-1*var(--le))}
 .boc:is(.kc,.kd,.kg):last-child{margin-bottom:-60px}.boc .cum{gap:8px}.uon :is(.boc,.kh) figure span{border-radius:0;background:none}#gia-tri .cum img{object-position:90% 50%!important}
-.om{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#1d56c4;stroke-width:1;opacity:.6;pointer-events:none}.om path{vector-effect:non-scaling-stroke}.nv .om{stroke:#86a6ee}.tam.uon>.pn:not(.nv):not(.man){background:none}
+.om{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#1d56c4;stroke-width:1;opacity:.6;pointer-events:none}.om path{vector-effect:non-scaling-stroke}.nv .om{stroke:#86a6ee}.tam.uon>.pn:not(.nv):not(.man){background:none}.do .om{display:none}
 .boc figcaption{inset:0 0 auto;padding:12px 18px 0 var(--le)}.boc.phai figcaption{padding:12px var(--le) 0 18px;text-align:right}.boc figure:nth-child(n+2) figcaption{padding-inline:18px}.boc:is(.kc,.kd,.kg) figcaption{inset:auto 0 0;padding-block:0 14px}
 .web .ha.kh{position:relative;display:block;overflow:visible;border-radius:0}.ruot{display:flex;flex-wrap:wrap;gap:4px;clip-path:var(--d)}.kh.gon .ruot{clip-path:var(--h)}.kh .om{display:none}.kh:not(.gon) .doc,.kh.gon .hep{display:block}.kh figcaption{inset:0 0 auto;padding:9px 20px 0}
 .web .kh.gon{align-self:auto;margin:0 auto 0 -20px}.web .kh.gon.phai{margin:0 -20px 0 auto}
@@ -297,6 +297,7 @@ figure:has(>.vn){position:relative;overflow:visible}figure>.vn{transform:rotate(
 @media print{.kl,.tk,.mo{display:none!important}}
 .web main .zl{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:24px;padding:0 22px 0 18px;border-radius:22px;background:#1d56c4;color:#fff;font-size:15px;font-weight:500;transition:background .3s}.web main .zl:hover{background:#2f6be0}.zl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:900px){.web main .zl{margin-top:20px}}
+/* dong bao dem luot xem o trang chao (dem.js) */.web .chao .bao{position:absolute;left:24px;right:24px;bottom:calc(max(20px,3.2vh) + env(safe-area-inset-bottom,0px));margin:auto;max-width:520px;font:300 11.5px/1.6 Manrope,sans-serif;color:#aebde3;text-wrap:balance}.bao u{display:inline-block;padding:4px 6px;margin:-4px -2px;color:#fff;text-underline-offset:3px;cursor:pointer}
 /* ============ HE THONG CHU BAN WEB: noi duy nhat quy dinh co, net, gian dong ============
    Tieu de, so lon   : TD (League Gothic thu manh net, tieu_de_font.py), chu hoa, mot do dam
    Nhan, cau mo dau  : Roboto Condensed (RC), net 500 va 300
@@ -399,12 +400,14 @@ function nac(f,i){f.classList.toggle('v1',i==1);f.classList.toggle('v2',i>1);f.s
 // may dat co chu he thong lon: do ti le phong that (chu hien ra so voi chu ve tren canvas) roi bu lai, chi giu toi da 6%
 function phong(){const e=D.createElement('span'),x=D.createElement('canvas').getContext('2d');e.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:400 100px Arial,sans-serif;letter-spacing:0';e.textContent='HHHHHHHHHH';D.body.append(e);x.font='400 100px Arial,sans-serif';const s=e.getBoundingClientRect().width/x.measureText(e.textContent).width;e.remove();return s>.5&&s<4?s:1}
 function heso(){const w=innerWidth,h=innerHeight,s=phong(),t=Math.min(Math.max(s,1),1.06)/s*(!dt.matches?Math.min(1.6,Math.max(.93,Math.min(w/1440,h/900))):h<=500&&w>h?.94:w<480?Math.max(.9,w/390):Math.min(1.55,Math.max(1.23,w/540)));D.body.style.setProperty('--ti',t.toFixed(3))}
+// net trang tri xoay cheo nho ra ngoai mep anh: an trong luc do de khong bi tinh la noi dung tran
+const dokin=(e,v)=>{e.classList.add('do');try{v()}finally{e.classList.remove('do')}};
 function vua(e){
   if(e.vua==innerWidth+'x'+innerHeight)return;e.vua=innerWidth+'x'+innerHeight;if(e.classList.contains('pm'))return xep(e);
-  for(const f of $('.fit',e)){const p=f.parentNode,du=i=>{nac(f,i);return p.scrollHeight<=p.clientHeight+1&&p.scrollWidth<=p.clientWidth+1};
-    let i=0;while(!du(i)&&i<13)i++}
+  dokin(e,()=>{for(const f of $('.fit',e)){const p=f.parentNode,du=i=>{nac(f,i);return p.scrollHeight<=p.clientHeight+1&&p.scrollWidth<=p.clientWidth+1};
+    let i=0;while(!du(i)&&i<13)i++}})
 }
-const dai=e=>$('.o1',e).forEach(o=>o.classList.toggle('dai',o.scrollHeight>o.clientHeight+2));   // khoi chu con phai cuon rieng
+const dai=e=>dokin(e,()=>$('.o1',e).forEach(o=>o.classList.toggle('dai',o.scrollHeight>o.clientHeight+2)));   // khoi chu con phai cuon rieng
 function san(i){[i-1,i,i+1].forEach(j=>{const e=S[j];if(e){e.classList.add('gan');vua(e);dai(e)}});S.forEach((e,j)=>{if(Math.abs(j-i)>1)e.classList.remove('gan');e.classList.toggle('nay',j==i);e.inert=j!=i})}
 function ghi(){
   if(!S[k].querySelector('.phat'))nhac?.pause();
@@ -412,7 +415,8 @@ function ghi(){
   so.textContent=k+1+' / '+S.length;len.disabled=!k;xuong.disabled=k==S.length-1;tien.style.transform=`scaleX(${(k+1)/S.length})`;
   const id=goc(S[k]).id,T=$('.tam'),v=T.indexOf(goc(S[k]));let c=-1;mn.forEach((a,j)=>{if(T.findIndex(s=>'#'+s.id==a.hash)<=v)c=j});
   mn.forEach((a,j)=>j==c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
-  try{history.replaceState(null,'',k?'#'+id:location.pathname+location.search)}catch{}   // khung nhung co the chan doi dia chi
+  if(D.documentElement.dataset.trang!=id){D.documentElement.dataset.trang=id;D.dispatchEvent(new Event('trang'))}   // bao cho bo dem (dem.js)
+  try{History.prototype.replaceState.call(history,null,'',k?'#'+id:location.pathname+location.search)}catch{}   // khung nhung co the chan doi dia chi
 }
 // bai hat: chi tai khi bam nghe; sang trang khac hoac mo YouTube thi dung. Vong tron quanh nut chay theo bai
 $('.phat').forEach(b=>b.onclick=()=>{
@@ -544,11 +548,37 @@ const chao=D.querySelector('.chao');
 if(chao){if(!tay&&location.hash)chao.remove();
 else{const sau=$('nav,main,.lat');sau.forEach(e=>e.inert=true);
   const phim=e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.key=='Tab'||e.key=='Shift'||/^F\d/.test(e.key))return;e.stopImmediatePropagation();if(/^(Enter| |Arrow|Page|Escape|Home|End)/.test(e.key))mo(e)};
-  const mo=e=>{if(e.cancelable)e.preventDefault();e.stopPropagation();if(chao.mo)return;chao.mo=1;sau.forEach(x=>x.inert=false);
+  const mo=e=>{if(e.cancelable)e.preventDefault();e.stopPropagation();if(chao.mo)return;chao.mo=1;D.dispatchEvent(new CustomEvent('mohoso',{detail:e.target}));sau.forEach(x=>x.inert=false);
     chao.animate(em.matches?[{opacity:1},{opacity:0}]:[{transform:'none',clipPath:'inset(0px round 0px 0px 0px 0% / 0px 0px 0px 0%)'},{transform:'translateY(-100%)',clipPath:'inset(0px round 0px 0px 0px 62% / 0px 0px 0px 34%)'}],{duration:em.matches?200:1100,easing:E,fill:'both'}).onfinish=()=>{chao.remove();removeEventListener('keydown',phim,true)}};
   chao.addEventListener('touchmove',e=>{if(e.cancelable&&!thanh())e.preventDefault()},{passive:false});chao.addEventListener('touchcancel',mo);chao.addEventListener('touchend',mo);chao.addEventListener('click',mo);
   chao.addEventListener('wheel',e=>{if(!e.ctrlKey)mo(e)},{passive:false});addEventListener('keydown',phim,true)}}
 dt.addEventListener('change',dung);
 dung();D.fonts.ready.then(()=>{S.forEach(e=>e.vua=0);san(k)});
 })()
+</script><script>// Bo dem luot xem (Google Analytics). Chi co trong ban dua len mang: dong-web.py chen vao, ban xem tren may khong dem.
+// Chi tai ma cua Google sau khi khach mo ho so tu trang chao (co dong bao) va khong bam Tu choi. Lua chon duoc nho lai tren may khach.
+(()=>{
+const MA='G-FKVR3SE08G',D=document;if(location.hostname!='hsnl.axavn.com')return;
+const nho=v=>{try{if(v==null)return localStorage.getItem('dem');localStorage.setItem('dem',v)}catch{return null}};
+const L=window.dataLayer=window.dataLayer||[];function gtag(){L.push(arguments)}
+let chay=false,cuoi='bia',hen;   // luot mo ho so (bia) do ma cua Google tu gui khi tai xong, khong gui lai
+const ten=id=>D.querySelector(`.ml a[href="#${id}"]`)?.textContent||{bia:'Bìa','mo-dau':'Lời mở đầu','muc-luc':'Mục lục','cong-trinh':'Công trình'}[id]||D.getElementById(id)?.querySelector('h1,h2')?.textContent||id;
+// moi trang tinh mot luot xem khi khach dung lai tu 1 giay, luot nhanh qua thi khong tinh
+const xem=()=>{if(!chay)return;clearTimeout(hen);hen=setTimeout(()=>{const id=D.documentElement.dataset.trang;if(!id||id==cuoi)return;cuoi=id;gtag('event','page_view',{page_title:ten(id),page_location:location.origin+'/'+(id=='bia'?'':id)})},1000)};
+const mo=()=>{if(chay)return;chay=true;
+  gtag('js',new Date);gtag('config',MA,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+'/'});
+  const s=D.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MA;D.head.append(s);xem()};
+const ghi=(e,o)=>{if(chay)gtag('event',e,{...o,page_title:ten(cuoi||'bia')})};
+D.addEventListener('trang',xem);
+D.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'';
+  if(a.matches('.xuat'))ghi('tai_pdf');else if(/zalo\.me/.test(h))ghi('nhan_zalo');else if(/^tel:/.test(h))ghi('goi_dien');else if(/^mailto:/.test(h))ghi('gui_email');else if(/maps\.google/.test(h))ghi('xem_ban_do');else if(a.closest('.nghe'))ghi('nghe_bai_hat')},true);
+// tu khoa tim: gui khi khach ngung go; bo qua neu giong email hay so dien thoai
+let tk,truoc='';D.querySelector('.tk input')?.addEventListener('input',e=>{clearTimeout(tk);const q=e.target.value.trim().toLowerCase().slice(0,60);tk=setTimeout(()=>{if(q.length<2||q==truoc||/@|(\d[\s.]*){7}/.test(q))return;truoc=q;ghi('search',{search_term:q})},1500)});
+const chao=D.querySelector('.chao');
+if(chao){const tat=nho()=='0',p=D.createElement('small');p.className='bao';
+  p.innerHTML=tat?'Quý vị đã từ chối đếm lượt xem. <u role="button" tabindex="0" data-dem="1">Cho phép lại</u>':'Mở hồ sơ là Quý vị đồng ý cho trang đếm lượt xem bằng cookie của Google Analytics. <u role="button" tabindex="0" data-dem="0">Từ chối</u>';
+  chao.append(p);
+  D.addEventListener('mohoso',e=>{const b=e.detail?.closest?.('[data-dem]'),v=b?b.dataset.dem:tat?'0':'1';nho(v);if(v=='1')mo()})}
+else if(nho()=='1')mo();
+})();
 </script></body></html>
