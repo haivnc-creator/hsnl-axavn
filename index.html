@@ -250,7 +250,7 @@ nav:not(:has(.xuat)) details{margin-left:auto}
 /* khung anh kieu ADCO cho moi trang co anh (trang_web.py: KH, CONG) */
 .khung{position:absolute;width:0;height:0}.boc{position:relative;flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);margin:calc(-1*clamp(18px,3.4vh,36px)) 0 0 calc(-1*var(--le))}.boc.phai{margin-left:0;margin-right:calc(-1*var(--le))}
 .boc:is(.kc,.kd,.kg):last-child{margin-bottom:-60px}.boc .cum{gap:8px}.uon :is(.boc,.kh) figure span{border-radius:0;background:none}#gia-tri .cum img{object-position:90% 50%!important}
-.om{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#1d56c4;stroke-width:1;opacity:.6;pointer-events:none}.om path{vector-effect:non-scaling-stroke}.nv .om{stroke:#86a6ee}.tam.uon>.pn:not(.nv){background:none}
+.om{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#1d56c4;stroke-width:1;opacity:.6;pointer-events:none}.om path{vector-effect:non-scaling-stroke}.nv .om{stroke:#86a6ee}.tam.uon>.pn:not(.nv):not(.man){background:none}
 .boc figcaption{inset:0 0 auto;padding:12px 18px 0 var(--le)}.boc.phai figcaption{padding:12px var(--le) 0 18px;text-align:right}.boc figure:nth-child(n+2) figcaption{padding-inline:18px}.boc:is(.kc,.kd,.kg) figcaption{inset:auto 0 0;padding-block:0 14px}
 .web .ha.kh{position:relative;display:block;overflow:visible;border-radius:0}.ruot{display:flex;flex-wrap:wrap;gap:4px;clip-path:var(--d)}.kh.gon .ruot{clip-path:var(--h)}.kh .om{display:none}.kh:not(.gon) .doc,.kh.gon .hep{display:block}.kh figcaption{inset:0 0 auto;padding:9px 20px 0}
 .web .kh.gon{align-self:auto;margin:0 auto 0 -20px}.web .kh.gon.phai{margin:0 -20px 0 auto}
@@ -263,7 +263,7 @@ nav:not(:has(.xuat)) details{margin-left:auto}
 @media(max-height:500px) and (orientation:landscape){.web .kh .om:is(.doc,.hep){display:none}.web .kh .om.ngang{display:block}.web .kh .ruot{clip-path:var(--n)}.web .pm.man .kh,.web .pm.man .kh.gon{margin:0 0 auto}#doi-ngu .pm.man .kh{margin:auto 0 0}}
 /* tam giac bo goc in chim o nen trang khong co anh (trang_web.py: CHIM) */
 .chim{--co:78vh}.chim:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-@media (min-width:901px) and (min-aspect-ratio:1/1) and (min-height:501px){.tam.chim>.pn{background:none}}
+@media (min-width:901px) and (min-aspect-ratio:1/1) and (min-height:501px){.tam.chim>.pn:not(.man){background:none}}
 @media (max-width:900px),(max-aspect-ratio:1/1),(max-height:500px){.chim{--co:92vw}.tam.chim:before{content:none}.tam.chim>.pn:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}}
 @media (max-height:500px) and (orientation:landscape){.chim{--co:92vh}}
 /* ban do Viet Nam (ban_do.py) */
