@@ -297,7 +297,7 @@ figure:has(>.vn){position:relative;overflow:visible}figure>.vn{transform:rotate(
 @media print{.kl,.tk,.mo{display:none!important}}
 .web main .zl{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:24px;padding:0 22px 0 18px;border-radius:22px;background:#1d56c4;color:#fff;font-size:15px;font-weight:500;transition:background .3s}.web main .zl:hover{background:#2f6be0}.zl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:900px){.web main .zl{margin-top:20px}}
-/* dong bao dem luot xem o trang chao (dem.js) */.web .chao .bao{position:absolute;left:24px;right:24px;bottom:calc(max(20px,3.2vh) + env(safe-area-inset-bottom,0px));margin:auto;max-width:520px;font:300 11.5px/1.6 Manrope,sans-serif;color:#aebde3;text-wrap:balance}.bao u{display:inline-block;padding:4px 6px;margin:-4px -2px;color:#fff;text-underline-offset:3px;cursor:pointer}
+/* dong bao dem luot xem o trang Lien he (dem.js) */.web main .bao{margin:12px 0 0;font:300 10.5px/1.5 Manrope,sans-serif;color:#8d9cc6}.bao button{border:0;background:none;padding:6px;margin:-6px -2px;font:inherit;color:#c9d6f7;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* ============ HE THONG CHU BAN WEB: noi duy nhat quy dinh co, net, gian dong ============
    Tieu de, so lon   : TD (League Gothic thu manh net, tieu_de_font.py), chu hoa, mot do dam
    Nhan, cau mo dau  : Roboto Condensed (RC), net 500 va 300
@@ -528,10 +528,12 @@ const tim=(()=>{
   return t})();
 addEventListener('hashchange',()=>den(location.hash.slice(1)));
 // anh nho trong khung chu A: them mot net cung dang xoay cheo, chong len anh (giong cac khung anh lon)
+// net bam dung kich thuoc tam anh (co trang anh hep hon o chua no), tu chinh lai khi anh doi co
+const bam=new ResizeObserver(l=>l.forEach(({target:e})=>{const v=e.parentNode.querySelector(':scope>.vn');if(v&&e.offsetWidth)v.style.cssText=`left:${e.offsetLeft}px;top:${e.offsetTop}px;width:${e.offsetWidth}px;height:${e.offsetHeight}px`}));
 function vien1(){for(const e of $('figure>span')){const m=/#(k-[nNy])\b/.exec(getComputedStyle(e).clipPath),f=e.parentNode,p=m&&D.getElementById(m[1])?.firstElementChild;let v=f.querySelector(':scope>.vn');
-  if(!p){v?.remove();continue}
+  if(!p){v?.remove();bam.unobserve(e);continue}
   if(!v){v=D.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('class','om vn');v.setAttribute('viewBox','0 0 100 100');v.setAttribute('preserveAspectRatio','none');v.setAttribute('aria-hidden','true');f.prepend(v)}
-  v.classList.toggle('trai',m[1]=='k-N');v.innerHTML=`<path d="${p.getAttribute('d')}"/>`}}
+  v.classList.toggle('trai',m[1]=='k-N');bam.unobserve(e);bam.observe(e);v.innerHTML=`<path d="${p.getAttribute('d')}"/>`}}
 function dung(){          // chia lai man hinh khi doi co
   vien1();
   khoa();
@@ -556,7 +558,7 @@ dt.addEventListener('change',dung);
 dung();D.fonts.ready.then(()=>{S.forEach(e=>e.vua=0);san(k)});
 })()
 </script><script>// Bo dem luot xem (Google Analytics). Chi co trong ban dua len mang: dong-web.py chen vao, ban xem tren may khong dem.
-// Chi tai ma cua Google sau khi khach mo ho so tu trang chao (co dong bao) va khong bam Tu choi. Lua chon duoc nho lai tren may khach.
+// Ma cua Google chi tai khi khach mo ho so va chua tat dem. Lua chon tat duoc nho lai tren may khach.
 (()=>{
 const MA='G-FKVR3SE08G',D=document;if(location.hostname!='hsnl.axavn.com')return;
 const nho=v=>{try{if(v==null)return localStorage.getItem('dem');localStorage.setItem('dem',v)}catch{return null}};
@@ -574,11 +576,10 @@ D.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return
   if(a.matches('.xuat'))ghi('tai_pdf');else if(/zalo\.me/.test(h))ghi('nhan_zalo');else if(/^tel:/.test(h))ghi('goi_dien');else if(/^mailto:/.test(h))ghi('gui_email');else if(/maps\.google/.test(h))ghi('xem_ban_do');else if(a.closest('.nghe'))ghi('nghe_bai_hat')},true);
 // tu khoa tim: gui khi khach ngung go; bo qua neu giong email hay so dien thoai
 let tk,truoc='';D.querySelector('.tk input')?.addEventListener('input',e=>{clearTimeout(tk);const q=e.target.value.trim().toLowerCase().slice(0,60);tk=setTimeout(()=>{if(q.length<2||q==truoc||/@|(\d[\s.]*){7}/.test(q))return;truoc=q;ghi('search',{search_term:q})},1500)});
-const chao=D.querySelector('.chao');
-if(chao){const tat=nho()=='0',p=D.createElement('small');p.className='bao';
-  p.innerHTML=tat?'Quý vị đã từ chối đếm lượt xem. <u role="button" tabindex="0" data-dem="1">Cho phép lại</u>':'Mở hồ sơ là Quý vị đồng ý cho trang đếm lượt xem bằng cookie của Google Analytics. <u role="button" tabindex="0" data-dem="0">Từ chối</u>';
-  chao.append(p);
-  D.addEventListener('mohoso',e=>{const b=e.detail?.closest?.('[data-dem]'),v=b?b.dataset.dem:tat?'0':'1';nho(v);if(v=='1')mo()})}
-else if(nho()=='1')mo();
+// dong bao nho o cuoi trang Lien he, khach tat / bat lai duoc
+const TAT='ga-disable-'+MA,zl=D.querySelector('#lien-he .zl');
+if(zl){const p=D.createElement('p');p.className='bao';const ve=()=>{const t=nho()=='0';p.innerHTML=(t?'Đã tắt đếm lượt xem trên máy này.':'Trang đếm lượt xem bằng Google Analytics.')+` <button type="button">${t?'Bật lại':'Tắt'}</button>`};ve();
+  p.addEventListener('click',e=>{if(!e.target.closest('button'))return;const t=nho()=='0';nho(t?'1':'0');window[TAT]=!t;ve();if(t)mo()});zl.after(p)}
+if(nho()!='0'){if(D.querySelector('.chao'))D.addEventListener('mohoso',mo,{once:true});else mo()}
 })();
 </script></body></html>
